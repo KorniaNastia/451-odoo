@@ -4,16 +4,17 @@
         <field name="name">library.loan.list</field>
         <field name="model">library.loan</field>
         <field name="arch" type="xml">
-            <list string="Loans">
-                <field name="name"/>
-                <field name="copy_id"/>
-                <field name="book_id"/>
-                <field name="book_author"/>
-                <field name="member_id"/>
-                <field name="loan_date"/>
-                <field name="due_date"/>
-                <field name="return_date"/>
-                <field name="state"/>
+            <list string="Видачі">
+                <field name="copy_id" string="Примірник"/>
+                <field name="book_id" string="Книга"/>
+                <field name="book_author" string="Автор"/>
+                <field name="member_id" string="Читач"/>
+                <field name="loan_date" string="Дата видачі"/>
+                <field name="due_date" string="Повернути до"/>
+                <field name="return_date" string="Фактична дата повернення"/>
+                <field name="state" string="Статус"/>
+                <field name="fine_amount" string="Штраф (грн)"/>
+                <field name="is_overdue" string="Прострочено"/>
             </list>
         </field>
     </record>
@@ -22,20 +23,21 @@
         <field name="name">library.loan.form</field>
         <field name="model">library.loan</field>
         <field name="arch" type="xml">
-            <form string="Loan">
+            <form string="Видачі">
                 <sheet>
                     <group>
-                        <group>
-                            <field name="copy_id"/>
-                            <field name="book_id"/>
-                            <field name="book_author"/>
-                            <field name="member_id"/>
+                        <group string="ПРИМІРНИК І ЧИТАЧ">
+                            <field name="copy_id" string="Примірник"/>
+                            <field name="book_id" string="Книга"/>
+                            <field name="book_author" string="Автор"/>
+                            <field name="member_id" string="Читач"/>
                         </group>
-                        <group>
-                            <field name="loan_date"/>
-                            <field name="due_date"/>
-                            <field name="return_date"/>
-                            <field name="state"/>
+                        <group string="ДАТИ І СТАТУС">
+                            <field name="loan_date" string="Дата видачі"/>
+                            <field name="due_date" string="Повернути до"/>
+                            <field name="return_date" string="Фактична дата повернення"/>
+                            <field name="fine_amount" string="Штраф (грн)"/>
+                            <field name="state" string="Статус"/>
                         </group>
                     </group>
                 </sheet>
@@ -44,10 +46,10 @@
     </record>
 
     <record id="action_library_loan" model="ir.actions.act_window">
-        <field name="name">Loans</field>
+        <field name="name">Видачі</field>
         <field name="res_model">library.loan</field>
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_library_loan" name="Loans" parent="menu_library_operations" action="action_library_loan" sequence="20"/>
+    <menuitem id="menu_library_loan" name="Видачі" parent="menu_library_operations" action="action_library_loan" sequence="20"/>
 </odoo>
