@@ -1,11 +1,20 @@
-﻿{
+{
     "name": "Library Rental",
     "version": "19.0.1.0.0",
     "category": "Services",
-    "summary": "Starter module for library book catalog and rental",
+    "summary": "Library book catalog, physical copies, members, and loans",
     "depends": ["base"],
-    "data": [],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/book_views.xml",
+        "views/copy_views.xml",
+        "views/member_views.xml",
+        "views/loan_views.xml",
+    ],
+    "demo": [
+        "demo/library_demo.xml",
+    ],
     "installable": True,
-    "application": False,
+    "application": True,
     "license": "LGPL-3",
 }

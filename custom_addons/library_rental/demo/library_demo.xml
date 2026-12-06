@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Books -->
+    <record id="book_clean_code" model="library.book">
+        <field name="name">Clean Code</field>
+        <field name="author">Robert C. Martin</field>
+        <field name="isbn">978-0132350884</field>
+        <field name="publish_year">2008</field>
+    </record>
+
+    <record id="book_pragmatic_programmer" model="library.book">
+        <field name="name">The Pragmatic Programmer</field>
+        <field name="author">Andrew Hunt</field>
+        <field name="isbn">978-0135957059</field>
+        <field name="publish_year">2019</field>
+    </record>
+
+    <record id="book_design_patterns" model="library.book">
+        <field name="name">Design Patterns</field>
+        <field name="author">Erich Gamma</field>
+        <field name="isbn">978-0201633610</field>
+        <field name="publish_year">1994</field>
+    </record>
+
+    <record id="book_refactoring" model="library.book">
+        <field name="name">Refactoring</field>
+        <field name="author">Martin Fowler</field>
+        <field name="isbn">978-0134757599</field>
+        <field name="publish_year">2018</field>
+    </record>
+
+    <!-- Copies -->
+    <record id="copy_clean_code_1" model="library.copy">
+        <field name="book_id" ref="book_clean_code"/>
+        <field name="inventory_number">INV-0001</field>
+        <field name="condition">good</field>
+    </record>
+
+    <record id="copy_clean_code_2" model="library.copy">
+        <field name="book_id" ref="book_clean_code"/>
+        <field name="inventory_number">INV-0002</field>
+        <field name="condition">new</field>
+    </record>
+
+    <record id="copy_pragmatic_1" model="library.copy">
+        <field name="book_id" ref="book_pragmatic_programmer"/>
+        <field name="inventory_number">INV-0003</field>
+        <field name="condition">good</field>
+    </record>
+
+    <record id="copy_patterns_1" model="library.copy">
+        <field name="book_id" ref="book_design_patterns"/>
+        <field name="inventory_number">INV-0004</field>
+        <field name="condition">damaged</field>
+    </record>
+
+    <record id="copy_refactoring_1" model="library.copy">
+        <field name="book_id" ref="book_refactoring"/>
+        <field name="inventory_number">INV-0005</field>
+        <field name="condition">new</field>
+    </record>
+
+    <!-- Members -->
+    <record id="member_olena_koval" model="library.member">
+        <field name="name">Olena Koval</field>
+        <field name="membership_number">LIB-101</field>
+        <field name="email">olena.koval@example.com</field>
+        <field name="phone">+380501112233</field>
+    </record>
+
+    <record id="member_taras_bondar" model="library.member">
+        <field name="name">Taras Bondar</field>
+        <field name="membership_number">LIB-102</field>
+        <field name="email">taras.bondar@example.com</field>
+        <field name="phone">+380672223344</field>
+    </record>
+
+    <record id="member_sofia_melnyk" model="library.member">
+        <field name="name">Sofia Melnyk</field>
+        <field name="membership_number">LIB-103</field>
+        <field name="email">sofia.melnyk@example.com</field>
+        <field name="phone">+380633334455</field>
+    </record>
+
+    <!-- Loans -->
+    <record id="loan_overdue_1" model="library.loan">
+        <field name="copy_id" ref="copy_clean_code_1"/>
+        <field name="member_id" ref="member_olena_koval"/>
+        <field name="loan_date">2026-11-10</field>
+        <field name="due_date">2026-11-24</field>
+        <field name="state">active</field>
+    </record>
+
+    <record id="loan_returned_1" model="library.loan">
+        <field name="copy_id" ref="copy_pragmatic_1"/>
+        <field name="member_id" ref="member_taras_bondar"/>
+        <field name="loan_date">2026-11-01</field>
+        <field name="due_date">2026-11-15</field>
+        <field name="return_date">2026-11-12</field>
+        <field name="state">returned</field>
+    </record>
+</odoo>

@@ -1,1 +1,4 @@
-﻿# Моделі Book, Copy, Member, Loan будуть додані на наступних практичних
+﻿from . import book
+from . import copy
+from . import member
+from . import loan
