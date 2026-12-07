@@ -80,3 +80,17 @@
 - У `views/*.xml` на `<menuitem>` задано атрибути `groups`: «Читач» бачить лише пункт **«Мої видачі»**, а адміністративні пункти доступні лише «Бібліотекарю».
 - Для `library.copy` задано `_rec_name = 'inventory_number'` та `_compute_display_name` (`INV-XXXX — Назва книги`), що усунуло помилку `UndefinedColumn` (`library_copy.name` не існує) і відображення `Unnamed` у списку видач.
 - Перевірено вхід під користувачем-Читачем `alessandra` (прив'язаним до картки читача `Алессандра Сідор`): у меню відображаються лише «Мої видачі», у таблиці — лише видачі цього читача з коректними підписами примірників та без помилок доступу.
+
+---
+
+## Практичне заняття 5: Wizard «Оформити повернення» та QWeb-звіт
+
+### Що згенерував AI-асистент
+- Базовий код `models/return_wizard.py` (`models.TransientModel`) з полями `loan_id`, `condition_on_return`, `notes`, методом `default_get` і `action_confirm`.
+- Шаблон форми візарда та `ir.actions.act_window` з `target="new"` у `views/return_wizard_views.xml`, а також кнопку на формі `library.loan`.
+- Шаблон QWeb PDF-звіту `report/report_member_loan_history.xml` та запис `ir.actions.report`, прив'язаний до `library.member`.
+
+### Що виправлено вручну та перевірено (Крок 6 — межові випадки)
+- **Перевірка `ensure_one()` та роботи з одним записом:** у `action_confirm()` явно викликається `self.ensure_one()` замість ітерації по кількох записах (`for rec in self:`), щоб уникнути некоректної обробки кількох `active_ids` одночасно; метод оновлює `state='returned'`, `return_date`, `copy_id.condition` і запускає перерахунок `fine_amount`.
+- **Відповідність моделі звіту (`library.member`):** звірено `model="library.member"` і `binding_model_id` з ітерацією по `docs` (`t-foreach="docs" t-as="member"`) та рядками видач по `member.loan_ids` усередині `web.external_layout`, щоб звіт формувався коректно з картки читача без помилок звернення до невідповідних полів.
+- **Контекст візарда та права доступу:** у `default_get` перевіряється `active_model == 'library.loan'`, а до `security/ir.model.access.csv` додано права доступу для `library.return.wizard` і підключено нові XML/репорт-файли у `__manifest__.py`.
