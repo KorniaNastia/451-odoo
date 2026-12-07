@@ -24,6 +24,14 @@
         <field name="model">library.loan</field>
         <field name="arch" type="xml">
             <form string="Видачі">
+                <header>
+                    <button name="%(action_library_return_wizard)d"
+                            type="action"
+                            string="Оформити повернення"
+                            class="btn-primary"
+                            groups="library_rental.group_library_librarian"
+                            invisible="state != 'active'"/>
+                </header>
                 <sheet>
                     <group>
                         <group string="ПРИМІРНИК І ЧИТАЧ">
