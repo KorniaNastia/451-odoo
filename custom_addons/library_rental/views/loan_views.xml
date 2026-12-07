@@ -51,5 +51,12 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_library_loan" name="Видачі" parent="menu_library_operations" action="action_library_loan" sequence="20"/>
+    <record id="action_library_my_loans" model="ir.actions.act_window">
+        <field name="name">Мої видачі</field>
+        <field name="res_model">library.loan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_library_loan" name="Видачі" parent="menu_library_operations" action="action_library_loan" groups="library_rental.group_library_librarian" sequence="20"/>
+    <menuitem id="menu_library_my_loans" name="Мої видачі" parent="menu_library_root" action="action_library_my_loans" groups="library_rental.group_library_reader" sequence="30"/>
 </odoo>

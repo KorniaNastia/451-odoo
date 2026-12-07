@@ -5,6 +5,7 @@
     "summary": "Library book catalog, physical copies, members, and loans",
     "depends": ["base"],
     "data": [
+        "security/library_security.xml",
         "security/ir.model.access.csv",
         "views/book_views.xml",
         "views/copy_views.xml",

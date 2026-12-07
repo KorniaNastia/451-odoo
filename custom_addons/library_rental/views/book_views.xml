@@ -50,7 +50,7 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_library_root" name="Library Rental" sequence="20"/>
-    <menuitem id="menu_library_catalog" name="Catalog" parent="menu_library_root" sequence="10"/>
-    <menuitem id="menu_library_book" name="Books" parent="menu_library_catalog" action="action_library_book" sequence="10"/>
+    <menuitem id="menu_library_root" name="Library Rental" groups="library_rental.group_library_reader,library_rental.group_library_librarian" sequence="20"/>
+    <menuitem id="menu_library_catalog" name="Catalog" parent="menu_library_root" groups="library_rental.group_library_librarian" sequence="10"/>
+    <menuitem id="menu_library_book" name="Books" parent="menu_library_catalog" action="action_library_book" groups="library_rental.group_library_librarian" sequence="10"/>
 </odoo>
