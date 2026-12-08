@@ -94,3 +94,21 @@
 - **Перевірка `ensure_one()` та роботи з одним записом:** у `action_confirm()` явно викликається `self.ensure_one()` замість ітерації по кількох записах (`for rec in self:`), щоб уникнути некоректної обробки кількох `active_ids` одночасно; метод оновлює `state='returned'`, `return_date`, `copy_id.condition` і запускає перерахунок `fine_amount`.
 - **Відповідність моделі звіту (`library.member`):** звірено `model="library.member"` і `binding_model_id` з ітерацією по `docs` (`t-foreach="docs" t-as="member"`) та рядками видач по `member.loan_ids` усередині `web.external_layout`, щоб звіт формувався коректно з картки читача без помилок звернення до невідповідних полів.
 - **Контекст візарда, права доступу та правила записів:** у `default_get` перевіряється `active_model == 'library.loan'`, додано правило доступу `rule_library_loan_librarian` (`[(1, '=', 1)]`) для групи `group_library_librarian` у `security/library_security.xml`, прописано права доступу в `security/ir.model.access.csv` для всіх моделей і `library.return.wizard`, а також відновлено файл `report/report_member_loan_history.xml` і перевірено завантаження реєстру БД `library_dev_19` та генерацію звіту «Історія видач читача».
+
+## Практичне заняття 6: Автоматизація (`ir.cron`), демо-дані та наскрізна самоперевірка
+
+### Заплановане завдання (`ir.cron`) та обробка помилок
+- У моделі `library.loan` (`models/loan.py`) реалізовано метод `_cron_check_overdue_loans()` з декоратором `@api.model`, зареєстрований у `data/ir_cron_data.xml` (`ir_cron_check_overdue_loans`, інтервал `1 days`).
+- Оскільки `library.loan` не успадковує `mail.thread`, обрано фіксацію прострочених видач через логування (`_logger.warning`), а не через `message_post()`.
+- Обробку кожного запису у циклі `for loan in overdue:` обгорнуто в окремий блок `try / except Exception:` із `_logger.exception(...)` та `continue`, щоб помилка в одному записі не відкочувала транзакцію та не зупиняла обробку решти прострочених видач.
+
+### AI-рев'ю: ORM проти сирого SQL
+- Метод `_cron_check_overdue_loans()` використовує стандартні ORM-методи (`self.search(...)`) і не звертається напряму до `self.env.cr.execute(...)`, зберігаючи кеш ORM, обчислювані поля та модель прав доступу.
+
+### Наскрізна самоперевірка (моделі → views → безпека → wizard → звіт → cron)
+- [x] **Моделі**: `library.book`, `library.copy`, `library.member`, `library.loan` та зв'язки між ними працюють коректно.
+- [x] **Views**: списки та форми відкриваються без помилок.
+- [x] **Безпека**: групи та record rules (включно з обмеженим доступом для користувача-Читача) активні та перевірені.
+- [x] **Wizard**: майстер повернення коректно оновлює стан видачі, дату повернення та штраф.
+- [x] **Звіт**: QWeb-звіт «Історія видач читача» формується без `Internal Server Error` (у середовищі без `wkhtmltopdf` зберігається у PDF через друк браузера).
+- [x] **Cron**: ручний запуск через `Settings → Technical → Scheduled Actions → Run Manually` відпрацьовує без помилок.

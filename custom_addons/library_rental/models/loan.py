@@ -1,7 +1,10 @@
+import logging
 from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+
+_logger = logging.getLogger(__name__)
 
 LOAN_DURATION_DAYS = 14
 FINE_RATE_PER_DAY = 5.0
@@ -107,6 +110,28 @@ class LibraryLoan(models.Model):
             record.is_overdue = bool(
                 record.state == "active" and record.due_date and record.due_date < today
             )
+
+    @api.model
+    def _cron_check_overdue_loans(self):
+        today = fields.Date.context_today(self)
+        overdue = self.search([
+            ("state", "=", "active"),
+            ("due_date", "<", today),
+        ])
+        for loan in overdue:
+            try:
+                overdue_days = (today - loan.due_date).days if loan.due_date else 0
+                _logger.warning(
+                    "Прострочена видача #%s: примірник '%s', читач '%s', термін повернення %s (прострочено днів: %s).",
+                    loan.id,
+                    loan.copy_id.display_name if loan.copy_id else "-",
+                    loan.member_id.display_name if loan.member_id else "-",
+                    loan.due_date,
+                    overdue_days,
+                )
+            except Exception:
+                _logger.exception("Не вдалося обробити видачу %s", loan.id)
+                continue
 
     @api.onchange("copy_id")
     def _onchange_copy_id(self):

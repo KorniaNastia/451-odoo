@@ -3,6 +3,7 @@
     "version": "19.0.1.0.0",
     "category": "Services",
     "summary": "Library book catalog, physical copies, members, and loans",
+    "author": "Anastasiia Kornia",
     "depends": ["base"],
     "data": [
         "security/library_security.xml",
@@ -13,6 +14,7 @@
         "views/loan_views.xml",
         "views/return_wizard_views.xml",
         "report/report_member_loan_history.xml",
+        "data/ir_cron_data.xml",
     ],
     "demo": [
         "demo/library_demo.xml",
