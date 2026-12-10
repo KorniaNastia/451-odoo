@@ -4,12 +4,14 @@
         <field name="name">library.member.list</field>
         <field name="model">library.member</field>
         <field name="arch" type="xml">
-            <list string="Members">
+            <list string="Читачі">
+                <field name="image" widget="image" options="{'size': [48, 48]}" string="Фото"/>
                 <field name="membership_number"/>
                 <field name="name"/>
                 <field name="user_id"/>
                 <field name="email"/>
                 <field name="phone"/>
+                <field name="active"/>
             </list>
         </field>
     </record>
@@ -18,31 +20,41 @@
         <field name="name">library.member.form</field>
         <field name="model">library.member</field>
         <field name="arch" type="xml">
-            <form string="Member">
+            <form string="Читач">
                 <sheet>
+                    <field name="image" widget="image" class="oe_avatar" options="{'preview_image': 'image'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="ПІБ читача"/>
+                        </h1>
+                    </div>
                     <group>
                         <group>
                             <field name="membership_number"/>
-                            <field name="name"/>
                             <field name="user_id"/>
+                            <field name="active"/>
                         </group>
                         <group>
                             <field name="email"/>
                             <field name="phone"/>
-                            <field name="active"/>
                         </group>
                     </group>
+                    <notebook>
+                        <page string="Видачі">
+                            <field name="loan_ids"/>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
     </record>
 
     <record id="action_library_member" model="ir.actions.act_window">
-        <field name="name">Members</field>
+        <field name="name">Читачі</field>
         <field name="res_model">library.member</field>
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_library_operations" name="Operations" parent="menu_library_root" groups="library_rental.group_library_librarian" sequence="20"/>
-    <menuitem id="menu_library_member" name="Members" parent="menu_library_operations" action="action_library_member" groups="library_rental.group_library_librarian" sequence="10"/>
+    <menuitem id="menu_library_member" name="Members" parent="menu_library_operations" action="action_library_member" sequence="10"/>
 </odoo>
